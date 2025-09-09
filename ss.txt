@@ -1,0 +1,50 @@
+-- ESP Auto ON ALEXZXRK
+
+
+local color = BrickColor.new(25,0,255) -- color del cuadro
+local transparency = 0.8 -- transparencia
+
+local Players = game:GetService("Players")
+local localPlayer = Players.LocalPlayer
+
+local function _ESP(character)
+    repeat task.wait() until character:FindFirstChild("HumanoidRootPart")
+    for _, part in pairs(character:GetChildren()) do
+        if part:IsA("Part") or part:IsA("MeshPart") then
+            if part:FindFirstChild("ESPBOX") then
+                part.ESPBOX:Destroy()
+            end
+            local box = Instance.new("BoxHandleAdornment")
+            box.Name = "ESPBOX"
+            box.Size = part.Size
+            box.Color = color
+            box.Transparency = transparency
+            box.AlwaysOnTop = true
+            box.Visible = true
+            box.Adornee = part
+            box.ZIndex = 0
+            box.Parent = part
+        end
+    end
+end
+
+local function ESP(player)
+    if player ~= localPlayer then
+        if player.Character then
+            _ESP(player.Character)
+        end
+        player.CharacterAdded:Connect(function(chr)
+            _ESP(chr)
+        end)
+    end
+end
+
+for _, player in pairs(Players:GetPlayers()) do
+    ESP(player)
+end
+
+Players.PlayerAdded:Connect(function(player)
+    ESP(player)
+end)
+
+print("✅ ESP Activado automáticamente")
